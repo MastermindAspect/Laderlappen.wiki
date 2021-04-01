@@ -8,7 +8,10 @@ Code standard for this project will originate from Ragnar's code-standard in C++
 
 
 ## Functions
-* fun carApp(wheelRotation: int, app : int){...} 
+* fun carApp(wheelRotation: int, app : int){
+
+        ...
+   } 
 
 
 ## Classes and structs
