@@ -1,3 +1,5 @@
+Mallen finns att ladda ner i Code fliken här på Github.
+
 _**Datum, Arbetesområde, Start tid - Slut tid, Deltagare**_
 
 Beskrivning om vad ni har gjort...
