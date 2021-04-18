@@ -1,0 +1,35 @@
+**_IMPORTANT: THE PROTOCOL WILL BE SUBJECT TO CHANGE_**
+
+**Communication example:**
+
+{From}{To}{Head}{Body}{End}
+
+{From}{To}{Head 1}{Body 1}{Head 2}{Body 2}…{Head n}{Body n}{End}
+
+Unit From/To | Hexadecimal
+-------------|-------------
+Arduino | 00 
+Raspberry Pi | 01
+Backend | 02 
+App | 03
+
+Head | Hexadecimal 
+-----|-------------
+Event | 10
+Position X | 11 
+Position Y | 12
+Ultrasonic data | 13
+Line Follower data | 14
+
+Body | Hexadecimal
+-----|-------------
+Collision | 20
+On the line | 21
+Position | 00 - FF
+Automatic driving turned on | 22
+Manual driving turned on | 23 
+
+Unit | End symbol 
+-----|------------
+From Raspberry Pi | >< 
+From Arduino | > 
