@@ -27,7 +27,8 @@ Collision | 20
 On the line | 21
 Position | 00 - FF
 Automatic driving turned on | 22
-Manual driving turned on | 23 
+Manual driving turned on | 23
+Test | 24 
 
 Unit | End symbol 
 -----|------------
