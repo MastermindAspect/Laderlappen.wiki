@@ -29,6 +29,14 @@ Position | 00 - FF
 Automatic driving turned on | 22
 Manual driving turned on | 23
 Test | 24 
+Up Pressed | 30
+Right Pressed | 31
+Down Pressed | 32
+Left Pressed | 33
+Up Released | 40
+Right Released | 41
+Down Released | 42
+Left Released | 43
 
 Unit | End symbol 
 -----|------------
