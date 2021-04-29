@@ -20,6 +20,8 @@ Position X | 11
 Position Y | 12
 Ultrasonic data | 13
 Line Follower data | 14
+Drive State | 15 
+Drive Command | 16
 
 Body | Hexadecimal
 -----|-------------
