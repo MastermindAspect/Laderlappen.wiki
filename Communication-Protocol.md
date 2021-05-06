@@ -22,7 +22,7 @@ Ultrasonic data | 13
 Line Follower data | 14
 Drive State | 15 
 Drive Command | 16
-Check Connection | 17 
+Connection With WebSocket | 17 
 
 Body | Hexadecimal
 -----|-------------
@@ -40,8 +40,9 @@ Up Released | 40
 Right Released | 41
 Down Released | 42
 Left Released | 43
-Connected | 44
-Not Connected | 45
+Check Connected | 44
+Connected | 45
+Not Connected | 46
 
 Unit | End symbol 
 -----|------------
