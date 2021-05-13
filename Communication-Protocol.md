@@ -43,6 +43,7 @@ Left Released | 43
 Check Connected | 44
 Connected | 45
 Not Connected | 46
+No Collision | 47
 
 Unit | End symbol 
 -----|------------
