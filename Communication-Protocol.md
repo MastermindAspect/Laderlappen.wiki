@@ -49,4 +49,4 @@ Unit | End symbol
 -----|------------
 From Raspberry Pi | >< 
 From Arduino | > 
-From App | <
+From App |
