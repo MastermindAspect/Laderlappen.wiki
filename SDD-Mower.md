@@ -1,5 +1,8 @@
 # Mower 
 
-[Arduino](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Arduino)
-[Raspberry Pi](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Raspberry-Pi)
+## Arduino
+[Arduino](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino)
+
+## Raspberry Pi
+[Raspberry Pi](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-RaspberryPi)
 
