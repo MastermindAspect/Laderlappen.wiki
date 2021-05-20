@@ -7,7 +7,7 @@
 
 
 ### Mower
-[Mower Page](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower)
+* [Mower](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower)
 
 ### Applications
 * [Web Application](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Web-App)
