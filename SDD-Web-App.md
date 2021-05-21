@@ -19,7 +19,8 @@ The component position is the class that is used for retrieving the data from fi
 ```
 
 ## PositionService
+This component handles the data that is retrieved from firestore. It sorts the data retrieved from firestore and returns a sorted list with information containg mower path, collision, and onLine data.
 
-## Index
+## Index.Razor
 
 ## Grid library
