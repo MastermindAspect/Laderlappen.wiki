@@ -25,9 +25,10 @@ This component handles the data that is retrieved from firestore. It sorts the d
 Index.Raxor creates our canvas/map and handles the data that needs to be visualized then sends the data to the Grid Library which paints the canvas with the coordinates.
 
 ## Grid library
-This A JS library that is used to draw the grid for the visualization. The library has one method that is called by using JSInterop from index.Razor. This function changes the color of the dots on the grid depending on what has happened to the mower. Blue for mower coordinate, red for collision and yellow for the border line.
+This A JS library that is used to draw the grid for the visualization. The library has one method that is called by using JSInterop from index.Razor. This function changes the color of the dots on the grid depending on what has happened to the mower. Blue for mower coordinate, red for collision and yellow for the border line. see function addMowerPos below.
 
-´´´function addMowerPos(x, y, collision, onLine) {
+```
+function addMowerPos(x, y, collision, onLine) {
     if (onLine == true) {
         grid.addCircle(x, y, 0.25, { "colour": "yellow", "fill": true });
     }
@@ -35,4 +36,4 @@ This A JS library that is used to draw the grid for the visualization. The libra
         grid.addCircle(x, y, 0.25, { "colour": "red", "fill": true });
     } else {
         grid.addCircle(x, y, 0.25, { "colour": "blue", "fill": true });
-    }´´´
+    }```
