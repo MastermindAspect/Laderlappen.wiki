@@ -24,7 +24,27 @@ This component handles the data that is retrieved from firestore. It sorts the d
 
 ## Index.Razor
 Index.Raxor creates our canvas/map and handles the data that needs to be visualized then sends the data to the Grid Library which paints the canvas with the coordinates.
+```
+   private async Task GetPos()
+    {
+        while (true)
+        {
+            positions = await positionService.GetPositionsAsync();
+            for (int i = 0; i < positions.Count; i++)
+            {
+                try
+                {
+                    await JS.InvokeAsync<string>("addMowerPos", positions[i].x, positions[i].y, positions[i].collision, positions[i].onLine);
+                }
+                catch
+                {
 
+                }
+            }
+            await Task.Delay(1000);
+        }
+    }
+```
 ## Grid library
 This is a JS library that is used to draw the grid for the visualization. The library has one method that is called by using JSInterop from index.Razor. This function changes the color of the dots on the grid depending on what has happened to the mower. Blue for mower coordinate, red for collision and yellow for the border line. see function addMowerPos below.
 
