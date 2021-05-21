@@ -23,4 +23,5 @@ This component handles the data that is retrieved from firestore. It sorts the d
 
 ## Index.Razor
 
+
 ## Grid library
