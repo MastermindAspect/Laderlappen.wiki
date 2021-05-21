@@ -12,3 +12,4 @@ The available commands that the app can send are as follows;
 
 ## UI
 The UI is designed with help from a third-party website called "Figma" which offers an easy way to build up a [UI](https://www.figma.com/file/PPnW3Rwa2v5RL2zYJTq1is/automower?node-id=6%3A10) .
+## Wifi-client
