@@ -16,8 +16,39 @@ The UI is designed with help from a third-party website called "Figma" which off
 # William & Albert
 
 ## MainActivity
-MainActivity is the activity which starts when the application first is launched. This activity offers the user a way to connect to the Web socket server. When the connection to the web socket server is successful the application prompts that it is still waiting for the Raspberry (which serves as a middleman between the Arduino and the web socket server) to also connect to the web socket server. 
+MainActivity is the activity which starts when the application first is launched. This activity offers the user a way to connect to the Web socket server. When the connection to the web socket server is successful the application prompts that it is still waiting for the Raspberry (which serves as a middleman between the Arduino and the web socket server) to also connect to the web socket server. When the application is connected to the web socket server and the Raspberry also is connected the user will be redirected to the "controller" view.
 ## AutomowerControllerActivity
+AutomowerControllerActivity gets initiated from MainActivity when the right conditions has been met. The AutomowerActivity offers the user a way to give the mower realtime commands (the commands that can be sent is shown under the "commands" section). When a user tries to send a command to the mower the activity checks if the Raspberry still is connected to the web socket server and if internet connection still is available, this is shown in the code below.
+
+This code shows how the activity checks whether we have internet connection or not.
+`
+fun isOnline(context: Context): Boolean {
+        val connectivityManager =
+            context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (connectivityManager != null) {
+            val capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+            if (capabilities != null) {
+                if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                    Log.i("Internet", "NetworkCapabilities.TRANSPORT_CELLULAR")
+                    return true
+                } else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                    Log.i("Internet", "NetworkCapabilities.TRANSPORT_WIFI")
+                    return true
+                } else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+                    Log.i("Internet", "NetworkCapabilities.TRANSPORT_ETHERNET")
+                    return true
+                }
+            }
+        }
+        return false
+    }
+` 
+This code shows how the activity registers listeners which gets fired when the Raspberry connects or disconnects to the web socket server.
+`
+socket.onDisconnectRaspberry.add { canSendMessage = false }
+socket.onConnectRaspberry.add { canSendMessage = true }
+`
 
 
 
