@@ -36,4 +36,5 @@ function addMowerPos(x, y, collision, onLine) {
         grid.addCircle(x, y, 0.25, { "colour": "red", "fill": true });
     } else {
         grid.addCircle(x, y, 0.25, { "colour": "blue", "fill": true });
-    }```
+    }
+```
