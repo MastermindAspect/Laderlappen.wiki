@@ -1,5 +1,14 @@
 # Arduino
 
+The different software components of the Arduino are as follows:
+
+* [Driver](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#driver)
+* [SensorHandler](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#sensorhandler)
+* [Planner](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#planner)
+* [ProtocolHandler](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#protocolhandler)
+* [UsbCommunicator](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#usbcommunicator)
+* [Main](https://github.com/DanielCoder1337/Laderlappen/wiki/SDD-Mower-Arduino#main)
+
 Descriptions of all Arduino software components are provided below.
 
 TODO: Beskrivning av komponenternas generella struktur (loop, etc.)
