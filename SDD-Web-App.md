@@ -22,6 +22,6 @@ The component position is the class that is used for retrieving the data from fi
 This component handles the data that is retrieved from firestore. It sorts the data retrieved from firestore and returns a sorted list with information containg mower path, collision, and onLine data.
 
 ## Index.Razor
-
+Index.Raxor creates our canvas/map and handles the data that needs to be visualized then sends the data to the Grid Library which paints the canvas with the coordniates.
 
 ## Grid library
