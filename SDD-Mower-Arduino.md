@@ -2,7 +2,7 @@
 
 Descriptions of all Arduino software components are provided below.
 
-TODO: Beskrivning av komponenternas generella struktur
+TODO: Beskrivning av komponenternas generella struktur (loop, etc.)
 
 ## Driver
 
@@ -35,15 +35,25 @@ void loop();
 
 ### Driving straight
 
-For driving in a straight line, it can either be set to drive a specified distance with a specified speed (S_DRIVING_DISTANCE), or set to just drive with a specified speed (S_DRIVING). When set to drive with a specified speed, the speed can be changed while the robot is still running. When driving with distance and speed specified, a positive distance makes the robot drive forwards and a negative distance makes it drive backwards. The speed is positive. When driving with just the speed specified, a positive speed makes the robot drive forwards and a negative speed makes it drive backwards.
+For driving in a straight line, it can either be set to drive a specified distance with a specified speed (S_DRIVING_DISTANCE), or set to just drive with a specified speed (S_DRIVING). When set to drive with a specified speed, the speed can be changed while the robot is still running. The robot can only set to drive if it is in the S_IDLE state.
+
+When driving with distance and speed specified, a positive distance makes the robot drive forwards and a negative distance makes it drive backwards. The speed is positive. When driving with just the speed specified, a positive speed makes the robot drive forwards and a negative speed makes it drive backwards. The distance is specified in millimeters. The speed does not have a specific unit, but an appropriate range is between 0 and 200.
 
 ### Rotating
 
-For rotating on the spot, the robot can either be set to rotate a specific angle with a specific speed (S_ROTATE_DEGREES), or just rotate with a specific speed (S_ROTATE). When set to rotate with a specified speed. When set to rotate with a specified speed, the speed can be changed while the robot is still running. When rotating with angle and speed specified, a positive angle makes the robot turn left and a negative angle makes it turn right. The speed is positive. When rotating with just the speed specified, a positive speed makes the robot turn left and a negative speed makes it turn right.
+For rotating on the spot, the robot can either be set to rotate a specific angle with a specific speed (S_ROTATE_DEGREES), or just rotate with a specific speed (S_ROTATE). When set to rotate with a specified speed, the speed can be changed while the robot is still running. The robot can only set to rotate if it is in the S_IDLE state.
+
+When rotating with angle and speed specified, a positive angle makes the robot turn left and a negative angle makes it turn right. The speed is positive. When rotating with just the speed specified, a positive speed makes the robot turn left and a negative speed makes it turn right. The angle is specified in degrees. The speed does not have a specific unit, but an appropriate range is between 0 and 200.
 
 ### Stopping
 
-The robot can be stopped at any time.
+The robot can be stopped at any time, which changes its state to S_STOPPING.
+
+### Positioning and general information
+
+The Driver component provides an estimation of the robot's position and rotation on a 2D plane (cartesian coordination system with X and Y axes). The unit of position is millimeters and the unit of rotation is degrees (in the interval 0-360). When a Driver object is created, or when `void resetPosition()` is called, the robot's position in both the X and Y direction is set to 0 and the rotation is set to 0 degrees. A rotation of 0 degrees means the robot's front side is in the same direction as the positive X axis. The rotation increases counterclockwise. The estimation has low accuracy and will drift from the robots real position over time. 
+
+Information about the robot's current direction of travel (last direction, if it is stopped) is provided by `int getDirection()`. The direction is represented by the Direction enumeration, with the possible values LEFT, RIGHT, FORWARD, and REVERSE.
 
 ## SensorHandler
 
