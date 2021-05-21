@@ -21,7 +21,8 @@ MainActivity is the activity which starts when the application first is launched
 AutomowerControllerActivity gets initiated from MainActivity when the right conditions has been met. The AutomowerActivity offers the user a way to give the mower realtime commands (the commands that can be sent is shown under the "commands" section). When a user tries to send a command to the mower the activity checks if the Raspberry still is connected to the web socket server and if internet connection still is available, this is shown in the code below.
 
 This code shows how the activity checks whether we have internet connection or not.
-`fun isOnline(context: Context): Boolean {
+```
+fun isOnline(context: Context): Boolean {
         val connectivityManager =
             context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         if (connectivityManager != null) {
@@ -41,12 +42,13 @@ This code shows how the activity checks whether we have internet connection or n
             }
         }
         return false
-    }` 
+    }
+``` 
 This code shows how the activity registers listeners which gets fired when the Raspberry connects or disconnects to the web socket server.
-`
+```
 socket.onDisconnectRaspberry.add { canSendMessage = false }
 socket.onConnectRaspberry.add { canSendMessage = true }
-`
+```
 
 
 
