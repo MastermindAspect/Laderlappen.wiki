@@ -13,7 +13,9 @@ The available commands that the app can send are as follows;
 ## UI
 The UI is designed with help from a third-party website called "Figma" which offers an easy way to build up a [UI](https://www.figma.com/file/PPnW3Rwa2v5RL2zYJTq1is/automower?node-id=6%3A10) .
 ## Wifi-client
-# William & Albert
+The app uses the Web Socket protocol. A custom class has been created in the app that uses a Web Socket libray (the Java websocket API). This class (called WifiClient) was created to make it easier to connect to and send data to the Raspberry Pi. The WifiClient class contains the logic for the protocol that is used to send and receieve data between the app and the Raspberry.
+
+The WifiClient utilizes _events_ to make it easy to know when events such as connect, disconnect, and received messages occur.
 
 ## MainActivity
 MainActivity is the activity which starts when the application first is launched. This activity offers the user a way to connect to the Web socket server. When the connection to the web socket server is successful the application prompts that it is still waiting for the Raspberry (which serves as a middleman between the Arduino and the web socket server) to also connect to the web socket server. When the application is connected to the web socket server and the Raspberry also is connected the user will be redirected to the "controller" view.
