@@ -13,9 +13,13 @@ The available commands that the app can send are as follows;
 ## UI
 The UI is designed with help from a third-party website called "Figma" which offers an easy way to build up a [UI](https://www.figma.com/file/PPnW3Rwa2v5RL2zYJTq1is/automower?node-id=6%3A10) .
 ## Wifi-client
-The app uses the Web Socket protocol. A custom class has been created in the app that uses a Web Socket libray (the Java websocket API). This class (called WifiClient) was created to make it easier to connect to and send data to the Raspberry Pi. The WifiClient class contains the logic for the protocol that is used to send and receieve data between the app and the Raspberry.
+The app uses the WebSocket protocol. A custom class has been created in the app that uses the Java WebSocket API. This class (called WifiClient) was created to make it easier to connect to and send data to the Raspberry Pi. The WifiClient class contains the logic for the protocol that is used to send and receieve data between the app and the Raspberry. This means that the user of the WifiClient class does not need to construct the necessary protocol headers (such as the "from" field) before sending data, as the WifiClient handles this.
 
-The WifiClient utilizes _events_ to make it easy to know when events such as connect, disconnect, and received messages occur.
+The WifiClient utilizes _events_ to make it easy to know when events such as connect, disconnect, and received messages occur. These events are called automatically by the underlying WebSocket API and makes it very easy to detect when these events occur.
+
+Before sending a message for the first time, the WifiClient needs to authorize itself with the Node.js server. This is accomplished this by simply sending the message "App" whenever the user tries to send anything for the first time. This is necessary in order for the server to know which client is the app, which client is the Raspberry.
+
+Additionally, the WifiClient will continuously send "pings" to the server. This is done in order to ensure that the app and the server still holds a valid connection between each other. If the app does not recieve a ping back from the server for a while, this means that the connection has been lost.
 
 ## MainActivity
 MainActivity is the activity which starts when the application first is launched. This activity offers the user a way to connect to the Web socket server. When the connection to the web socket server is successful the application prompts that it is still waiting for the Raspberry (which serves as a middleman between the Arduino and the web socket server) to also connect to the web socket server. When the application is connected to the web socket server and the Raspberry also is connected the user will be redirected to the "controller" view.
