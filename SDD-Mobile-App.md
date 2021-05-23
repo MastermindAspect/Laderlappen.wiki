@@ -17,7 +17,7 @@ The app uses the WebSocket protocol. A custom class has been created in the app 
 
 The WifiClient utilizes _events_ to make it easy to know when events such as connect, disconnect, and received messages occur. These events are called automatically by the underlying WebSocket API and makes it very easy to detect when these events occur.
 
-Before sending a message for the first time, the WifiClient needs to authorize itself with the Node.js server. This is accomplished this by simply sending the message "App" whenever the user tries to send anything for the first time. This is necessary in order for the server to know which client is the app, which client is the Raspberry.
+Before sending a message for the first time, the WifiClient needs to authorize itself with the Node.js server. This is accomplished this by simply sending the message "App" whenever the user tries to send anything for the first time. This is necessary in order for the server to know which client is the app, and which client is the Raspberry.
 
 Additionally, the WifiClient will continuously send "pings" to the server. This is done in order to ensure that the app and the server still holds a valid connection between each other. If the app does not recieve a ping back from the server for a while, this means that the connection has been lost.
 
