@@ -117,9 +117,17 @@ void loop();
 
 ### Autonomous driving
 
+When driving autonomously, the robot will try to stay within the boundary and avoid any obstacles. Autonomus driving can be started and stopped by the functions `start()` and `stop()`. Starting autonomous driving changes Planner's state to S_AUTONOMOUS. Stopping changes the state to S_IDLE. Autonomous driving can only be started if Planner is in the state S_IDLE.
+
 ### Manual driving
 
+Manual driving can be started by calling the functions `manualDrive(float targetSpeed)`, which makes the robot drive in a straight line with a target speed, and `manualRotate(float targetSpeed)`, which makes the robot rotate with a target speed. Manual driving can be stopped by calling the function `manualStop()`. Starting manual driving changes Planner's state to S_MANUAL, while stopping manual driving changes the state to S_IDLE. Manual driving can only be started if Planner is in the state S_IDLE.
+
+For `manualDrive(float targetSpeed)`, a positive speed makes the robot drive forwards and a negative speed makes the robot drive backwards. For `manualRotate(float targetSpeed)`, a positive speed makes the robot turn left and a negative speed makes the robot turn right. 
+
 ### Events
+
+When the robot gets in too close proximity to an object or it drives onto the boundary line, events are triggered. The last event can be fetched from the function `int getEvent()`, which returns a value from the Event enumeration. When `int getEvent()` is called, Planner internally resets the event to NONE.
 
 ## ProtocolHandler
 
