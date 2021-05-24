@@ -18,6 +18,9 @@ A class was also created in this file, called WebSocket. This class contains fun
 
 ## Main
 
+The main module is the script in the Raspberry Pi that makes use of all the different modules and binds them togeather. This module initializes the wifiClient, the DataHandler, the protocolHandler and the UsbCommunicatior. 
+
+The functionality of this module was placed inside a infinite while loop to keep the Raspberry running until it is shut of. In the loop, checks for messages from both the arduino and the app are made. If a message is received, it is sent forward to the right recipiant. If a message is received from the app  
 
 
 # Code-structure
