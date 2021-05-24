@@ -91,6 +91,36 @@ The SensorHandler can sense if the robot is on the boundary line. Getting inform
 
 ## Planner
 
+The Planner component handles the autonomous driving of the robot and also provides the ability to manually steer the robot, with some supervision. Planner has a state machine structure with the states S_IDLE, S_AUTONOMOUS, and S_MANUAL. The initial state is S_IDLE.
+
+Below, the public part of the Planner class is presented.
+
+```
+enum class MainState : int {S_IDLE, S_AUTONOMOUS, S_MANUAL};
+enum class Event : int {NONE, CLOSE_PROXIMITY, OUTSIDE_BOUNDARY};
+
+Planner(Driver* pDriver, SensorHandler* pSensorHandler);
+
+void start();
+void stop();
+
+void manualDrive(float targetSpeed);
+void manualRotate(float targetSpeed);
+void manualStop();
+
+int getState();
+
+int getEvent();
+
+void loop();
+```
+
+### Autonomous driving
+
+### Manual driving
+
+### Events
+
 ## ProtocolHandler
 
 ## UsbCommunicator
