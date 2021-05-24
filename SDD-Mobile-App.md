@@ -22,7 +22,7 @@ Before sending a message for the first time, the WifiClient needs to authorize i
 Additionally, the WifiClient will continuously send "pings" to the server. This is done in order to ensure that the app and the server still holds a valid connection between each other. If the app does not recieve a ping back from the server for a while, this means that the connection has been lost.
 
 The following is an example of using the WifiClient class:
-´´´kotlin
+```kotlin
 val socket = WifiClient("ws://1.2.3.4:1234")
 
 socket.onConnectRaspberry.add{
@@ -46,7 +46,7 @@ socket.onMessage["10"] = { body ->
 }
 
 socket.connect()
-´´´
+```
 
 ## MainActivity
 MainActivity is the activity which starts when the application first is launched. This activity offers the user a way to connect to the Web socket server. When the connection to the web socket server is successful the application prompts that it is still waiting for the Raspberry (which serves as a middleman between the Arduino and the web socket server) to also connect to the web socket server. When the application is connected to the web socket server and the Raspberry also is connected the user will be redirected to the "controller" view.
