@@ -21,7 +21,7 @@ The mower's position had to be stored on a cloud database to help the web applic
 
 ## Main
 
-The main module is the script in the raspberry that makes use of all the different modules mentioned above and binds them togeather. This module initializes the wifiClient, the DataHandler, the protocolHandler and the UsbCommunicatior. 
+The main module is the script in the raspberry that makes use of all the different modules mentioned above and binds them together. This module initializes the wifiClient, the DataHandler, the protocolHandler and the UsbCommunicatior. 
 
 The functionality of this module was placed inside a infinite while loop to keep the Raspberry running until it is shut of. In the loop, checks for messages from both the arduino and the app are made. If a message is received, it is sent forward to the right recipiant. If a message is received from the app, it is transfered to the arduino. If a message is received from the arduino, it is transfered to the backend, and if that message states that a collision has occured, that specific part is sent to the app. The code is structured in a way so that is is understandable where to write new code if extensions to this projects would be made, such as if the arduino would send messages that are for the Raspberry only. 
 
