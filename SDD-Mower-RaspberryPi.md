@@ -8,6 +8,8 @@ A class was also created in this file, called WebSocket. This class contains fun
 
 ## DataHandler
 
+This object is a handler that helps to store information about the mower position in the correct place depending on the internet connection. When there is no internet connection available in the device, the position data will be stored locally in the raspberry whenever the mower moves in the area. The locally stored data will then be stored in the cloud database when the internet is up and running. The reason for this is not to lose track of previous places the mower has been on while the internet has been cut off. 
+
 ## Firestore
 
 ## ProtocolHandler
