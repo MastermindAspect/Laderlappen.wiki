@@ -2,6 +2,10 @@
 
 ## WifiClient
 
+This module manages the communication with the server with the usage of a  websocket It has functionalities that takes care of opening the connection, taking care of 
+incomming messages, handles errors and shutdowns. 
+A class was also created in this file, called WebSocket. This class contains functions that can access the data that is stored in the module and also initialize the socket.  
+
 ## DataHandler
 
 ## Firestore
