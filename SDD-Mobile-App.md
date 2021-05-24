@@ -30,6 +30,7 @@ val socket = WifiClient("ws://1.2.3.4:1234")
 
 socket.onConnectRaspberry.add{
     Log("Both App and Raspberry connected to server.")
+    socket.send("head", "body")
 }
 
 socket.onConnectWebServer.add{
