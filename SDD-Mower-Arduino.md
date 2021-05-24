@@ -66,6 +66,29 @@ Information about the robot's current direction of travel (last direction, if it
 
 ## SensorHandler
 
+The SensorHandler component handles the sensors of the robot. It provides sensor data from the robot's line follower sensor, used to sense the boundary, and from the ultrasonic sensor, used to sense the proximity to obstacles.
+
+Below, the public part of the SensorHandler class is presented.
+
+```
+enum lineSensorState {LEFT_LINE_SENSOR_TRUE = S1_IN_S2_OUT, RIGHT_LINE_SENSOR_TRUE = S1_OUT_S2_IN, BOTH_LINE_SENSOR_TRUE = S1_IN_S2_IN, BOTH_LINE_SENSOR_FALSE = S1_OUT_S2_OUT}_lineSensorState;
+
+SensorHandler(int ultrasonicPort = PORT_7, int lineFollowerPort = PORT_6);
+
+int getProximity();
+int getBoundary();
+
+void loop();
+```
+
+### Proximity sensing
+
+The SensorHandler provides information of the proximity to objects by the function `int getProximity()`. The unit of proximity is millimeters. The sensor can sense in an interval of 30-4000mm.
+
+### Boundary sensing
+
+The SensorHandler can sense if the robot is on the boundary line. Getting information of if the robot is on the boundary line is done through the function `int getBoundary()`. The function returns values from the lineSensorState enumeration. For example, LEFT_LINE_SENSOR_TRUE means that only the left line sensor is on the boundary line.
+
 ## Planner
 
 ## ProtocolHandler
