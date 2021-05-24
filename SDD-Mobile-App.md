@@ -13,7 +13,7 @@ The available commands that the app can send are as follows;
 ## UI
 The UI is designed with help from a third-party website called "Figma" which offers an easy way to build up a [UI](https://www.figma.com/file/PPnW3Rwa2v5RL2zYJTq1is/automower?node-id=6%3A10).
 
-<img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-094608.jpg" width="220"/> <img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-094716.jpg" width="220"/> <img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-095103.jpg" width="220"/>
+<img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-094608.jpg" width="200"/> <img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-094716.jpg" width="200"/> <img src="https://raw.githubusercontent.com/xjarvik/misc/main/Screenshot_20210524-095103.jpg" width="200"/>
 
 ## Wifi-client
 The app uses the WebSocket protocol. A custom class has been created in the app that uses the Java WebSocket API. This class (called WifiClient) was created to make it easier to connect to and send data to the Raspberry Pi. The WifiClient class contains the logic for the protocol that is used to send and receieve data between the app and the Raspberry. This means that the user of the WifiClient class does not need to construct the necessary protocol headers (such as the "from" field) before sending data, as the WifiClient handles this.
