@@ -1,5 +1,21 @@
 # Raspberry Pi
 
+## WifiClient
+
+## DataHandler
+
+## Firestore
+
+## ProtocolHandler
+
+## MongoDB
+
+## UsbCommunicator
+
+## Main
+
+
+
 # Code-structure
 
 ## Local storage
