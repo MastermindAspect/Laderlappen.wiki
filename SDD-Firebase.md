@@ -4,7 +4,7 @@ The database that we have used for the cloud storage is a Firebase firestore.
 Firestore is a NoSQL database which stores its data in collections consisting of documents. 
 The firestore has been integrated with the Raspberry Pi and web application to be able to share data live between them. The firestore has been used for storing the data that is used for the visualization of the mower path in the web application. The data is sent from the Raspberry Pi to the firestore and then it is retrieved by the web application.
 
-The we store in Firestore follows a specific format. In our Firestore database, the collection containing all mower data is called "mowerData". This database can be visualized as follows:
+The data we store in Firestore follows a specific format. In our Firestore database, the collection containing all mower data is called "mowerData". This database can be visualized as follows:
 
 <img src="https://raw.githubusercontent.com/xjarvik/misc/main/Ska%CC%88rmavbild%202021-05-25%20kl.%2012.59.04.png" width="700"/>
 
