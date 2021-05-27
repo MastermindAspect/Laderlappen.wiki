@@ -16,22 +16,6 @@ The mower's position had to be stored on a cloud database to help the web applic
 ## ProtocolHandler
 
 ## MongoDB
-
-## UsbCommunicator
-
-## Main
-
-The main module is the script in the raspberry that makes use of all the different modules mentioned above and binds them together. This module initializes the wifiClient, the DataHandler, the protocolHandler and the UsbCommunicatior. 
-
-The functionality of this module was placed inside an infinite while loop to keep the Raspberry running until it is shut off. In the loop, checks for messages from both the arduino and the app are made. If a message is received, it is sent forward to the right recipient. If a message is received from the app, it is transferred to the arduino. If a message is received from the arduino, it is transfered to the backend, and if that message states that a collision has occured, that specific part is sent to the app. The code is structured in a way so that is is understandable where to write new code if extensions to this projects would be made, such as if the arduino would send messages that are for the Raspberry only. 
-
-None of the above mentioned functionalities can be reached if the cennection has been lost in some way, in that case the raspberry will send a message to the arduino telling it to set the mower in auto driving mode. 
-
-
-# Code-structure
-
-## Local storage
-
 In order to save the path of the mower even if a disconnect occurs, a local database has been implemented on the Raspberry Pi. MongoDB, a NoSQL database is used. MongoDB stores the data in collections consisting of documents. The reason why we are using a NoSQL database is because we are using Firebase firestore as our main database. Since Firebase is also a NoSQL database, it is much easier when we want to sync the two databases if both databases have the same structure.
 The database has been used for storing the mower path data. The data will be stored according to the following structure that is save in a collection called "mowerdata":
 ```json
@@ -54,3 +38,13 @@ The database has been used for storing the mower path data. The data will be sto
      ]
 }
 ```
+
+## UsbCommunicator
+
+## Main
+
+The main module is the script in the raspberry that makes use of all the different modules mentioned above and binds them together. This module initializes the wifiClient, the DataHandler, the protocolHandler and the UsbCommunicatior. 
+
+The functionality of this module was placed inside an infinite while loop to keep the Raspberry running until it is shut off. In the loop, checks for messages from both the arduino and the app are made. If a message is received, it is sent forward to the right recipient. If a message is received from the app, it is transferred to the arduino. If a message is received from the arduino, it is transfered to the backend, and if that message states that a collision has occured, that specific part is sent to the app. The code is structured in a way so that is is understandable where to write new code if extensions to this projects would be made, such as if the arduino would send messages that are for the Raspberry only. 
+
+None of the above mentioned functionalities can be reached if the cennection has been lost in some way, in that case the raspberry will send a message to the arduino telling it to set the mower in auto driving mode. 
