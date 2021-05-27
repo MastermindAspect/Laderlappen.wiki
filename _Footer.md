@@ -1,1 +1,1 @@
-FOOTER
+This project has no license and is fully open source.
